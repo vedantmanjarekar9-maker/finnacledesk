@@ -35,11 +35,14 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1.WE HAVE A CHAT PAGE IN THE BROWSER THI built FinnacleDesk, a chat help desk for a company's Finance team. As of Module 1, it has four parts in a straight line.
+
+1.First, a chat page in the browser, where an employee picks who they are and types a question. Second, a small server that receives the message. Third, a function called handle() that checks the message, for example it politely refuses images and empty messages. Fourth, call_gemini(), which is the only place that talks to the AI model. It retries up to three times if the call fails, and it returns the answer along with the real token counts and the time taken.  
+Each part has one job, so I can test each one separately, and the AI sits behind one function, so I can change or trace it in one place. LangSmith records every call, and my API keys stay in a .env file that Git never uploads.
 2.
 3.
-4.
-5.
+4.If a call to Gemini fails, my function call_gemini() doesn't give up straight away. It tries up to three times in all, waiting a little longer each time, about one second and then two. That's called exponential backoff, and it gives a busy service time to recover. If all three tries fail, it raises my own GeminiAPIError, and handler.py turns that into a polite apology instead of a crash. The retry code is in gemini_client.py, and the tests prove it makes exactly three attempts.
+5.Right now only two things go to Gemini: the employee's typed question and a fixed system instruction that says what the assistant is. No employee records are sent yet. All the data in the project is made up for the course. My API keys stay in a .env file that Git never uploads, so they're not in my code or on GitHub. With real company data, I'd send only what the model needs, and I'd check what the provider does with it
 6.
-7.
+7.My first test question used 72 tokens in total and took about 1.5 seconds. I don't estimate the tokens. Gemini reports them in its response, and my code passes them on. The chat page shows them under each answer, and LangSmith records every call, so I can see the cost per call. Output tokens usually cost more than input tokens, so shorter answers are cheaper. Later modules make more than one AI call per question, so the cost goes up
 8.
