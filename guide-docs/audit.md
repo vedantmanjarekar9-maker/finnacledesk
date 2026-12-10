@@ -142,3 +142,8 @@ Added the `get_my_expense_claims` MCP tool that returns an employee's own expens
 
 ### Suggestion for future work
 Consider adding a tool to filter claims by status (pending/approved) or date range once the agent in Module 3b can handle optional parameters.
+
+## Finish, 2026-12-10T11:35:59Z
+**Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys, printing file names only: git grep --cached -lE "AIza[0-9A-Za-z-]{30}|lsv2[a-z]{2}_". Never open or search .env. If it lists no files, show me the staged files, then commit with the message "Module 3a: the claims tool"."
+**Done:** Verified documents up to date, staged all files, ran key check (found nothing), committed with message "Module 3a: the claims tool"
+**Decision:** Module 3a complete and committed (commit 07c8019)
