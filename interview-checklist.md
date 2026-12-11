@@ -35,13 +35,13 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. You type into a chat page, and a small server picks it up. First a guard checks you're not asking about someone else, then the agent decides whether to search the handbook or pull up your claims. For receipts Gemini just reads the photo, my code decides, and anything iffy goes to a manager. I kept it in small pieces so I could test each one, and there's no login or chat memory yet.
+1. You type into a chat page, and a small server picks it up. First a guard checks you haven't typed someone else's ID, then the agent (agent.py) decides whether to search the handbook or pull up your claims. For receipts Gemini just reads the photo, my code decides, and anything iffy goes to a manager. I kept it in small pieces so I could test each one, and there's no login or chat memory yet.
 
 2. Honestly, I can't be sure. What I can do is make it checkable. A rule only shows up as a source if the search actually found it, so when I asked about my meal limit I got FIN-001, and the fake FIN-099 never showed. On top of that, 14 eval cases run on GitHub every time I push.
 
-3. Two things: seeing someone else's claims, and approving money. Type another person's ID and it's blocked before the AI even sees it. The claims tool can't take a name anyway, it only knows who's logged in. Money is decided by code or a manager. A fake "pre-approved" ₹48,000 receipt just went to review.
+3. Two things: seeing someone else's claims, and approving money. Type another person's ID and it's blocked before the AI even sees it. The claims tool can't take a name anyway, it only knows who's picked at the top of the page, so a real version would need a login. Money is decided by code or a manager. A fake "pre-approved" ₹48,000 receipt just went to review.
 
-4. It tries Gemini three times and waits a bit longer each time. If it still fails, you get a polite sorry instead of a crash. I didn't do the Wi-Fi-off test myself, so I'd only claim what the code does.
+4. It tries Gemini three times and waits a bit longer each time. If it still fails, you get a polite sorry instead of a crash. If a tool breaks instead, the AI gets told, so it can still answer. The retry is in model_tools.py.
 
 5. Only what it needs: your question, its instructions, and whatever the tool sent back, so your claims and nobody else's. For receipts, the photo too. All the data is fake and the keys sit in .env. The one thing I'd change for real data is who can see the LangSmith traces.
 
@@ -49,4 +49,4 @@ For each question, write two or three sentences in your own words, with one real
 
 7. Asking for my claim took about 1,300 tokens and 6 seconds, and cost well under a rupee. That's two AI calls, one to pick the tool and one to answer. A refused question costs nothing because the AI never runs.
 
-8. It's a finance help desk I built one module at a time on top of the course starter code. I used AI a lot. Kiro wrote the first three modules while I approved each step, and another assistant wrote the later parts, which I checked against the course tests. Once I pushed back on a plan because it would have retried at the wrong times.
+8. It's a finance help desk I built one module at a time on top of the course starter code. I used AI a lot. Kiro wrote the first three modules while I approved each step, and another assistant wrote the later parts, which I checked against the course tests. In the first module I pushed back on a plan that would have timed the call wrong and thrown the wrong error when Gemini kept failing. Each module has its own Git tag.
