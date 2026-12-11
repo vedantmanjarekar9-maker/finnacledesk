@@ -39,7 +39,7 @@ For each question, write two or three sentences in your own words, with one real
 
 2. Honestly, I can't be sure. What I can do is make it checkable. A rule only shows up as a source if the search actually found it, so when I asked about my meal limit I got FIN-001, and the fake FIN-099 never showed. On top of that, 14 eval cases run on GitHub every time I push.
 
-3. Two things: seeing someone else's claims, and approving money. Type another person's ID and it's blocked before the AI even sees it. The claims tool can't take a name anyway, it only knows who's picked at the top of the page, so a real version would need a login. Money is decided by code or a manager. A fake "pre-approved" ₹48,000 receipt just went to review.
+3. Two things: seeing someone else's claims, and approving money. Type another person's ID and it's blocked before the AI even sees it. The claims tool can't take a name anyway, it only knows who's picked at the top of the page, so a real version would need a login. Money is decided by code or a manager. A fake ₹48,000 receipt that claimed it was already approved just went to review.
 
 4. It tries Gemini three times and waits a bit longer each time. If it still fails, you get a polite sorry instead of a crash. If a tool breaks instead, the AI gets told, so it can still answer. The retry is in model_tools.py.
 
