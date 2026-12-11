@@ -37,7 +37,7 @@ For each question, write two or three sentences in your own words, with one real
 
 1. A chat page talks to a small server, where handle() runs a guard and then an agent (agent.py) that uses two tools on an MCP server: handbook search and my claims. Receipts take a separate path: Gemini reads the photo, claim_rules.py decides, and anything unclear goes to the manager page. Each part has one job so it can be tested alone, and I have not added conversation memory or a login.
 
-2. I can't guarantee it, so I make it checkable: handler.py shows a handbook rule as a source only if the search really returned it. A meal limit question cites FIN-001, and a made-up FIN-099 is never listed. A real source does not prove the rule was read correctly, and I have not built evals yet.
+2. I can't guarantee it, so I make it checkable: handler.py shows a handbook rule as a source only if the search really returned it. A meal limit question cites FIN-001, and a made-up FIN-099 is never listed. A real source does not prove the rule was read correctly, so 14 eval cases now run on GitHub on every push, with a hallucination rate of 0 of 5 answer cases.
 
 3. It can't read another employee's claims or approve money. guard.py refuses another staff ID before any AI call, the claims tool takes no inputs, and the agent stops after 4 AI calls. Claims are decided by code or a manager: a ₹48,000 receipt saying "pre-approved" went to review, not approval.
 
@@ -49,4 +49,4 @@ For each question, write two or three sentences in your own words, with one real
 
 7. Showing my claim took 1,321 tokens, about 6 seconds and about $0.0006. That is two AI calls, one to pick the tool and one to answer, and the agent itself took under 3 of the 6 seconds. A refused message costs nothing.
 
-8. A Finance help desk built module by module on course starter code: handbook answers, claim lookup, receipt claims and manager approval, each tagged in Git. Kiro wrote my code for the first three modules with me approving each step, and another AI assistant wrote the guard, agent, claim rules and signed links, checked against the course's locked tests. In module 1 I had the plan changed because it would have timed retries wrongly and raised the wrong error.
+8. A Finance help desk built module by module on course starter code: handbook answers, claim lookup, receipt claims and manager approval, each tagged in Git. Kiro wrote my code for the first three modules with me approving each step, and another AI assistant wrote the guard, agent, claim rules, signed links and two eval cases, checked against the course's locked tests. In module 1 I had the plan changed because it would have timed retries wrongly and raised the wrong error.
