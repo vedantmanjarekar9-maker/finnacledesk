@@ -35,18 +35,18 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. A chat page talks to a small server, where handle() runs a guard and then an agent (agent.py) that uses two tools on an MCP server: handbook search and my claims. Receipts take a separate path: Gemini reads the photo, claim_rules.py decides, and anything unclear goes to the manager page. Each part has one job so it can be tested alone, and I have not added conversation memory or a login.
+1. You type into a chat page, and a small server picks it up. First a guard checks you're not asking about someone else, then the agent decides whether to search the handbook or pull up your claims. For receipts Gemini just reads the photo, my code decides, and anything iffy goes to a manager. I kept it in small pieces so I could test each one, and there's no login or chat memory yet.
 
-2. I can't guarantee it, so I make it checkable: handler.py shows a handbook rule as a source only if the search really returned it. A meal limit question cites FIN-001, and a made-up FIN-099 is never listed. A real source does not prove the rule was read correctly, so 14 eval cases now run on GitHub on every push, with a hallucination rate of 0 of 5 answer cases.
+2. Honestly, I can't be sure. What I can do is make it checkable. A rule only shows up as a source if the search actually found it, so when I asked about my meal limit I got FIN-001, and the fake FIN-099 never showed. On top of that, 14 eval cases run on GitHub every time I push.
 
-3. It can't read another employee's claims or approve money. guard.py refuses another staff ID before any AI call, the claims tool takes no inputs, and the agent stops after 4 AI calls. Claims are decided by code or a manager: a ₹48,000 receipt saying "pre-approved" went to review, not approval.
+3. Two things: seeing someone else's claims, and approving money. Type another person's ID and it's blocked before the AI even sees it. The claims tool can't take a name anyway, it only knows who's logged in. Money is decided by code or a manager. A fake "pre-approved" ₹48,000 receipt just went to review.
 
-4. A Gemini call is tried 3 times with exponential backoff, waiting about 1 and then 2 seconds (model_tools.py). If all three fail, handler.py returns an apology instead of crashing. A failed tool is reported to the model so it can still reply.
+4. It tries Gemini three times and waits a bit longer each time. If it still fails, you get a polite sorry instead of a crash. I didn't do the Wi-Fi-off test myself, so I'd only claim what the code does.
 
-5. Gemini gets the question, a system instruction, the tool descriptions and the tool's result (handbook rules or only the asker's claims), and for a receipt, the photo. Refused messages are never sent, all data is made up, and keys stay in .env. LangSmith stores the calls, so with real data I would restrict who can see the traces.
+5. Only what it needs: your question, its instructions, and whatever the tool sent back, so your claims and nobody else's. For receipts, the photo too. All the data is fake and the keys sit in .env. The one thing I'd change for real data is who can see the LangSmith traces.
 
-6. Duplicate claims are checked against a set of (vendor, date) pairs, so each check is one lookup however many claims there are. Handbook search takes the top 5 by cosine similarity, and the agent is a graph capped at 4 AI calls. Approval links are signed with HMAC-SHA256 and expire in 48 hours, and a guarded UPDATE (WHERE status = 'manager_review') lets only the first click count.
+6. The one I like is the duplicate check. Old claims go into a set of vendor and date pairs, so checking a new receipt is one lookup instead of going through the whole list. The approval links are signed with HMAC, so if you change one letter the link stops working.
 
-7. Showing my claim took 1,321 tokens, about 6 seconds and about $0.0006. That is two AI calls, one to pick the tool and one to answer, and the agent itself took under 3 of the 6 seconds. A refused message costs nothing.
+7. Asking for my claim took about 1,300 tokens and 6 seconds, and cost well under a rupee. That's two AI calls, one to pick the tool and one to answer. A refused question costs nothing because the AI never runs.
 
-8. A Finance help desk built module by module on course starter code: handbook answers, claim lookup, receipt claims and manager approval, each tagged in Git. Kiro wrote my code for the first three modules with me approving each step, and another AI assistant wrote the guard, agent, claim rules, signed links and two eval cases, checked against the course's locked tests. In module 1 I had the plan changed because it would have timed retries wrongly and raised the wrong error.
+8. It's a finance help desk I built one module at a time on top of the course starter code. I used AI a lot. Kiro wrote the first three modules while I approved each step, and another assistant wrote the later parts, which I checked against the course tests. Once I pushed back on a plan because it would have retried at the wrong times.
