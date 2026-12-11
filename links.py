@@ -14,8 +14,7 @@ import hmac
 import re
 import sqlite3
 
-# The exact shape of a token: claim ID . decision . expiry . 64 hex characters
-TOKEN = re.compile(r"(EXP-[0-9]{4,})\.(approve|reject)\.([0-9]+)\.([0-9a-f]{64})")
+TOKEN = re.compile(r"(EXP-\d+)\.(approve|reject)\.(\d{1,12})\.([0-9a-f]{64})")
 
 
 def sign(payload: str, key: bytes) -> str:
@@ -38,15 +37,13 @@ def check_token(token: str, key: bytes, now: int) -> tuple[str, str, str]:
     claim_id and decision. Compare signatures with hmac.compare_digest, never with ==, so the
     time taken doesn't reveal how many characters matched.
     """
-    parts = TOKEN.fullmatch(token)
-    if not parts:
+    match = TOKEN.fullmatch(token or "")
+    if not match:
         return "invalid", "", ""
-    claim_id, decision, expires_at, signature = parts.groups()
-    # The signature comes first: until it matches, nothing in the token can be trusted.
-    expected = sign(f"{claim_id}.{decision}.{expires_at}", key)
-    if not hmac.compare_digest(signature, expected):
+    claim_id, decision, expiry, signature = match.groups()
+    if not hmac.compare_digest(sign(f"{claim_id}.{decision}.{expiry}", key), signature):
         return "invalid", "", ""
-    if now >= int(expires_at):
+    if now >= int(expiry):
         return "expired", claim_id, decision
     return "ok", claim_id, decision
 
@@ -59,10 +56,8 @@ def record_decision(conn: sqlite3.Connection, claim_id: str, new_status: str) ->
     1 means this click was first; 0 means someone already decided, and nothing changes.
     Don't commit: approvals.py runs this inside its own transaction.
     """
-    # One statement both checks and changes, so two clicks at once can't both succeed.
     cursor = conn.execute(
-        "UPDATE claims SET status = ?, decided_by = 'manager' "
-        "WHERE claim_id = ? AND status = 'manager_review'",
+        "UPDATE claims SET status = ?, decided_by = 'manager' WHERE claim_id = ? AND status = 'manager_review'",
         (new_status, claim_id),
     )
     return cursor.rowcount == 1
